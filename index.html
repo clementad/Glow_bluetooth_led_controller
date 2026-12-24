@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111614"><meta name="description" content="Direct Bluetooth control of your LEDBLE Christmas lights."><title>Glow — Bluetooth lights</title><style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#101513;--panel:#19201d;--line:#313c35;--muted:#a6b0a9;--cream:#eff3ea;--accent:#c5ed97;--warm:#ffc386}*{box-sizing:border-box}body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 50% 0,#22312a 0,transparent 380px),var(--bg);font-size:16px;line-height:1.45}main{max-width:570px;margin:auto;padding:24px 16px 36px}header,.heading,.device,.brand,.colorRow,.scale,.effectControls{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin:4px 2px 22px}.brand{justify-content:flex-start}.mark{font-size:34px;color:var(--accent);line-height:1}h1{font-size:32px;line-height:1;letter-spacing:-1.9px;margin:0}h1 span{color:var(--accent)}p{margin:4px 0;color:var(--muted);font-size:14px}h2{font-size:19px;letter-spacing:-.4px;margin:0}h3{font-size:15px;margin:0}.badge{font-size:12px;color:#c5d0c7;background:#25312a;max-width:145px;text-align:center;padding:7px 10px;border:1px solid #3c493f;border-radius:20px}.badge.live{color:#d5ffc0;border-color:#629449}.badge.sim{color:#f9d1a2;border-color:#a66a36}.panel{padding:18px;border:1px solid var(--line);border-radius:24px;background:var(--panel);margin-bottom:14px;box-shadow:0 12px 30px #00000012}.device{justify-content:flex-start;margin-bottom:15px;min-width:0}.deviceIcon{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:14px;background:#303e33;font-size:28px;color:var(--accent)}.device h2{overflow-wrap:anywhere;font-size:16px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>button{flex:1}button,select,input{font:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:13px;font-weight:650;padding:11px 14px;transition:opacity .15s,background .15s}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);color:#152211}.secondary{background:#29352d;color:var(--cream);border:1px solid #3b473e}.small{font-size:13px;padding:8px 11px;min-height:36px}.subtle,.notice{font-size:13px;line-height:1.5;margin:12px 0 0;color:var(--muted)}#message{font-size:14px;color:var(--warm);overflow-wrap:anywhere}#message:empty,#compat:empty{display:none}.power{display:flex;gap:8px;align-items:center;color:var(--muted);background:#28332c;white-space:nowrap}.power[aria-pressed=true]{color:#eaffd8;background:#3c5a35}.power svg{width:20px;height:20px}.wheelWrap{position:relative;width:min(100%,302px);aspect-ratio:1;margin:24px auto;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.wheelCore{position:absolute;inset:30%;border-radius:50%;display:grid;place-content:center;gap:2px;text-align:center;background:#ffb65a;color:#161912;pointer-events:none;border:4px solid #19201d;box-shadow:0 0 25px #0004;font-weight:750;font-size:17px}.wheelCore small{font-size:11px;font-weight:600}.wheelWrap:not(.enabled){opacity:.7}.wheelWrap:not(.enabled) canvas{cursor:not-allowed}#wheelMarker{position:absolute;width:25px;height:25px;border:3px solid white;box-shadow:0 2px 7px #0008;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.colorRow{flex-wrap:wrap}.pickerLabel{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--muted)}input[type=color]{height:38px;width:42px;padding:1px;border:1px solid #546055;border-radius:10px;background:transparent;cursor:pointer}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{padding:0;width:35px;height:35px;min-height:35px;border-radius:50%;border:2px solid #ffffff30}.swatch.active{outline:2px solid white;outline-offset:2px}.brightness{margin-top:22px}.brightness label,.brightness output{font-weight:650}.brightness output{color:var(--accent);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--accent);height:34px;margin:8px 0 0;cursor:pointer}.scale{font-size:12px;color:var(--muted)}.notice{border-top:1px solid var(--line);padding-top:12px}.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.scene{position:relative;text-align:left;background:#252e28;border:1px solid #3a463d;padding:11px;min-height:97px;display:flex;flex-direction:column;justify-content:space-between;gap:9px;color:var(--cream)}.scene[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.scenePreview{height:30px;border-radius:8px;border:1px solid #ffffff15}.scene small{display:block;color:var(--muted);font-weight:500;font-size:12px}.effectControls{margin-top:15px;font-size:14px}select{border:1px solid #3b473e;background:#28332c;border-radius:10px;padding:8px 12px;color:var(--cream)}details summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:16px;font-weight:650;list-style:none}summary::after{content:"+";font-size:22px;color:var(--accent)}details[open] summary::after{content:"−"}summary span{font-size:12px;font-weight:500;color:var(--muted);margin-left:auto}.debugPresets{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.hex{width:100%;margin:7px 0 10px;padding:12px;background:#101713;border:1px solid #3b473e;border-radius:11px;font:14px ui-monospace,monospace;color:var(--cream)}.logHeading{margin-top:19px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;background:#111713;border-radius:12px;border:1px solid var(--line);padding:12px;font-size:12px;line-height:1.6;color:#c4e7b4}footer{text-align:center;color:#8f9b92;font-size:12px;margin:22px 10px}@media(max-width:365px){main{padding:14px 10px}.panel{padding:14px}.swatch{width:30px;height:30px;min-height:30px}.power{padding:9px}.wheelCore{font-size:14px}}
+.headerControls{display:flex;align-items:flex-end;flex-direction:column;gap:6px;flex-shrink:0}.language{display:flex;gap:2px;background:#1a231d;border:1px solid #3c493f;border-radius:12px;padding:3px}.language button{min-height:37px;min-width:42px;padding:5px 10px;border-radius:8px;font-size:13px;background:transparent;color:var(--muted)}.language button[aria-pressed=true]{background:var(--accent);color:#152211}.summary-label{margin-left:0!important;font-size:16px!important;font-weight:650!important;color:var(--cream)!important}html[lang=hu] .connection .actions button{font-size:14px}html[lang=hu] .power{font-size:14px}html[lang=hu] .wheelCore small{font-size:10px}
+
+</style></head>
+<body><main>
+<header><div class="brand"><div class="mark">✳</div><div><h1>Glow<span>.</span></h1><p data-i18n="Bluetooth lights">Bluetooth lights</p></div></div><div class="headerControls"><div class="language" role="group" aria-label="Language / Nyelv"><button id="langEn" type="button" lang="en" aria-pressed="true" aria-label="English">EN</button><button id="langHu" type="button" lang="hu" aria-pressed="false" aria-label="Magyar">HU</button></div><span class="badge" id="modeBadge">Not connected</span></div></header>
+<section class="connection panel"><div class="device"><div class="deviceIcon">⌁</div><div><h2 id="deviceName">LEDBLE-01-0565</h2><p id="connectionText">Connect to your Christmas lights</p></div></div><div class="actions"><button id="connect" class="primary">Connect Bluetooth</button><button id="simulate" class="secondary">Try simulator</button></div><p id="compat" class="subtle"></p><p id="message" role="status" aria-live="polite"></p></section>
+<section class="panel controls"><div class="heading"><div><h2 data-i18n="Light control">Light control</h2><p data-i18n="Set the colour and brightness">Set the colour and brightness</p></div><button id="power" class="power" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v9M6 6a9 9 0 1 0 12 0"/></svg><span>Turn on</span></button></div>
+<div class="wheelWrap"><canvas id="wheel" width="600" height="600" aria-label="RGB colour wheel; use the colour picker below for keyboard access"></canvas><div id="wheelMarker"></div><div class="wheelCore" id="core"><span id="coreHex">#FFB65A</span><small id="coreText">Set colour</small></div></div>
+<div class="colorRow"><label class="pickerLabel"><span data-i18n="Exact colour">Exact colour</span> <input type="color" id="color" value="#ffb65a" disabled></label><div class="swatches" id="swatches"></div></div>
+<div class="brightness"><div class="heading"><label for="brightness" data-i18n="Brightness">Brightness</label><output id="brightnessValue">80%</output></div><input id="brightness" type="range" min="0" max="100" value="80" disabled><div class="scale"><span data-i18n="Dim">Dim</span><span data-i18n="Bright">Bright</span></div></div>
+<p class="notice" id="stateNotice">Connect or choose the simulator to enable controls. Values are requested settings, not device readback.</p></section>
+<section class="panel"><div class="heading"><div><h2 data-i18n="Scenes">Scenes</h2><p data-i18n="Colour presets and gentle animated effects">Colour presets and gentle animated effects</p></div><button class="small secondary" id="stop" disabled data-i18n="Stop effect">Stop effect</button></div><div class="scenes" id="scenes"></div><div class="effectControls"><label for="speed" data-i18n="Effect speed">Effect speed</label><select id="speed"><option value="1400" data-i18n="Gentle">Gentle</option><option value="650" selected data-i18n="Normal">Normal</option><option value="350" data-i18n="Fast">Fast</option></select></div><p class="subtle" data-i18n="Animated scenes run in this browser while the page is open. They change the whole string together, not individual LEDs.">Animated scenes run in this browser while the page is open. They change the whole string together, not individual LEDs.</p></section>
+<section class="panel"><details id="debug"><summary><span class="summary-label" data-i18n="Developer console">Developer console</span> <span>FFE0 / FFE1</span></summary><p class="subtle" data-i18n="Commands are sent as bytes using Write Without Response. A successful write is not proof the lights reacted.">Commands are sent as bytes using Write Without Response. A successful write is not proof the lights reacted.</p><div class="debugPresets" id="debugPresets"></div><label for="hex" data-i18n="Raw hexadecimal command">Raw hexadecimal command</label><input id="hex" class="hex" placeholder="7E FF 04 01 FF FF FF FF EF" spellcheck="false" autocomplete="off"><div class="actions"><button id="send" class="primary" disabled data-i18n="Send command">Send command</button><button id="read" class="secondary" disabled data-i18n="Read value">Read value</button></div><div class="heading logHeading"><h3 data-i18n="Communication log">Communication log</h3><div><button id="copy" class="small secondary" data-i18n="Copy">Copy</button> <button id="clear" class="small secondary" data-i18n="Clear">Clear</button></div></div><pre id="log" aria-live="polite">Ready.</pre><div class="actions"><button id="confirm" class="secondary small" disabled data-i18n="Mark last write as working">Mark last write as working</button><button id="export" class="secondary small" data-i18n="Export log">Export log</button></div><p id="diagnostic" class="subtle"></p></details></section>
+<footer data-i18n="Direct device control · No account or cloud processing for Bluetooth commands">Direct device control · No account or cloud processing for Bluetooth commands</footer>
+</main><script type="module">
+const SERVICE='0000ffe0-0000-1000-8000-00805f9b34fb';
+const CHAR='0000ffe1-0000-1000-8000-00805f9b34fb';
+function parseHex(s){let h=s.trim().replace(/0x/gi,'').replace(/[\s,:-]/g,'');if(!h||h.length%2||!/^[a-f0-9]+$/i.test(h))throw Error('Enter complete hexadecimal bytes (00–FF).');if(h.length>40)throw Error('Limit raw writes to 20 bytes.');return Uint8Array.from(h.match(/../g),v=>parseInt(v,16))}
+const hex=b=>Array.from(b,v=>v.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+const power=on=>Uint8Array.of(0x7e,0xff,4,on?1:0,255,255,255,255,0xef);
+const rgb=(r,g,b)=>Uint8Array.of(0x7e,0xff,5,3,r,g,b,255,0xef);
+const brightness=n=>Uint8Array.of(0x7e,0xff,1,Math.max(0,Math.min(100,Math.round(n))),0,255,255,255,0xef);
+const rgbFromHex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+const colorHex=(...rgb)=>'#'+rgb.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+function hsv(h,s,v=1){let f=n=>{let k=(n+h/60)%6;return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1))))};return [f(5),f(3),f(1)]}
+function toHSV([r,g,b]){r/=255;g/=255;b/=255;let max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,h=0;if(d){h=max===r?(g-b)/d:max===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}return [h,max?d/max:0,max]}
+
+const hu = {
+  "Bluetooth lights": "Bluetooth-os fények",
+  "Not connected": "Nincs csatlakoztatva",
+  "Connect to your Christmas lights": "Csatlakozz a karácsonyi fényekhez",
+  "Connect Bluetooth": "Bluetooth-csatlakozás",
+  "Try simulator": "Szimulátor kipróbálása",
+  "Light control": "Fényvezérlés",
+  "Set the colour and brightness": "Szín és fényerő beállítása",
+  "Turn on": "Bekapcsolás",
+  "Turn off": "Kikapcsolás",
+  "Set colour": "Szín beállítása",
+  "Exact colour": "Pontos szín",
+  "Brightness": "Fényerő",
+  "Dim": "Halvány",
+  "Bright": "Erős",
+  "Connect or choose the simulator to enable controls. Values are requested settings, not device readback.": "A vezérléshez csatlakozz vagy indítsd el a szimulátort. Az értékek a beállított, nem a készülékről visszaolvasott adatok.",
+  "Scenes": "Fényjelenetek",
+  "Colour presets and gentle animated effects": "Előre beállított színek és finom animációk",
+  "Stop effect": "Effekt leállítása",
+  "Effect speed": "Effekt sebessége",
+  "Gentle": "Lassú",
+  "Normal": "Normál",
+  "Fast": "Gyors",
+  "Animated scenes run in this browser while the page is open. They change the whole string together, not individual LEDs.": "Az animációk a böngészőben futnak, amíg az oldal nyitva van. Egyszerre változtatják az egész fényfüzért, nem az egyes LED-eket.",
+  "Developer console": "Fejlesztői konzol",
+  "Commands are sent as bytes using Write Without Response. A successful write is not proof the lights reacted.": "A parancsok bájtokként, válasz nélküli írással kerülnek elküldésre. A sikeres írás nem igazolja, hogy a fényfüzér reagált.",
+  "Raw hexadecimal command": "Nyers hexadecimális parancs",
+  "Send command": "Parancs küldése",
+  "Read value": "Érték olvasása",
+  "Communication log": "Kommunikációs napló",
+  "Copy": "Másolás",
+  "Clear": "Törlés",
+  "Ready.": "Kész.",
+  "Mark last write as working": "Utolsó parancs működésének igazolása",
+  "Export log": "Napló exportálása",
+  "Direct device control · No account or cloud processing for Bluetooth commands": "Közvetlen eszközvezérlés · A Bluetooth-parancsokhoz nincs szükség fiókra vagy felhőre",
+  "RGB colour wheel; use the colour picker below for keyboard access": "RGB színkerék; billentyűzetes használathoz válaszd az alábbi színválasztót",
+  "Simulator": "Szimulátor",
+  "Connected": "Csatlakoztatva",
+  "Connecting…": "Csatlakozás…",
+  "Bluetooth connected · no device readback": "Bluetooth csatlakoztatva · nincs visszaolvasás",
+  "Preview only — no physical lights": "Csak előnézet — valódi fények nélkül",
+  "Disconnect": "Leválasztás",
+  "Exit simulator": "Kilépés a szimulátorból",
+  "Requested on": "Bekapcsolva (beállítás)",
+  "Requested colour": "Beállított szín",
+  "Simulator: no commands are sent to the physical lights.": "Szimulátor: a valódi fényfüzér nem kap parancsokat.",
+  "Requested settings only. Brightness and colour variants need physical validation.": "Csak a beállított értékek. A fényerőt és a színváltozatokat a fényfüzéren kell ellenőrizni.",
+  "Bluetooth unavailable here. Open this site directly in Android Chrome (not an in-app preview). Simulator is still available.": "Itt nem elérhető a Bluetooth. Nyisd meg az oldalt közvetlenül az androidos Chrome-ban (ne az alkalmazáson belüli előnézetben). A szimulátor továbbra is használható.",
+  "yes": "igen",
+  "no": "nem",
+  "available": "elérhető",
+  "unavailable": "nem elérhető",
+  "not exposed": "nem lekérdezhető",
+  "allowed": "engedélyezve",
+  "blocked": "tiltva",
+  "top-level page": "önálló oldal",
+  "embedded page": "beágyazott oldal",
+  "Secure context: ": "Biztonságos környezet: ",
+  " · Permissions policy: ": " · Engedélyezési szabály: ",
+  ". Service ": ". Szolgáltatás ",
+  "; characteristic ": "; karakterisztika ",
+  "Disconnected.": "Leválasztva.",
+  "Disconnected": "Leválasztva",
+  "Open directly in Android Chrome.": "Nyisd meg közvetlenül az androidos Chrome-ban.",
+  "FFE1 does not support write without response.": "Az FFE1 nem támogatja a válasz nélküli írást.",
+  "Lights disconnected. Tap Connect to reconnect.": "A fényfüzér levált. Az újracsatlakozáshoz érintsd meg a csatlakozás gombot.",
+  "BLE device": "BLE-eszköz",
+  "Connected. Try power on/off or a colour.": "Csatlakoztatva. Próbáld ki a be- és kikapcsolást vagy egy színt.",
+  "No device selected. Check the lights are powered and nRF Connect is disconnected.": "Nincs kiválasztott eszköz. Ellenőrizd, hogy a fényfüzér áram alatt van, és az nRF Connect nincs hozzá csatlakoztatva.",
+  "Simulator stopped.": "Szimulátor leállítva.",
+  "Simulator active. No hardware commands will be sent.": "A szimulátor aktív. Nem küldünk parancsokat a fizikai eszköznek.",
+  "Simulator started": "Szimulátor elindítva",
+  "Power write failed or was cancelled. Check connection.": "A kapcsolási parancs sikertelen vagy megszakadt. Ellenőrizd a kapcsolatot.",
+  "Power on": "Bekapcsolás",
+  "Power off": "Kikapcsolás",
+  "Raw write": "Nyers írás",
+  " (not acknowledged)": " (nincs visszaigazolás)",
+  "Write failed: ": "Sikertelen írás: ",
+  "Brightness ": "Fényerő ",
+  "Set colour ": "Szín beállítása: ",
+  "Scene power on": "Fényjelenet bekapcsolása",
+  "Effect stopped; last colour remains.": "Az effekt leállt; az utolsó szín megmarad.",
+  "Effect stopped when page hidden": "Az effekt leállt az oldal elrejtésekor",
+  "Off": "Ki",
+  "On": "Be",
+  "Red": "Piros",
+  "Green": "Zöld",
+  "Blue": "Kék",
+  "50% brightness": "50% fényerő",
+  "Copied": "Másolva",
+  "Copy failed. Use Export log.": "A másolás sikertelen. Használd a napló exportálását.",
+  "Christmas": "Karácsony",
+  "Warm glow": "Meleg fény",
+  "Northern lights": "Északi fény",
+  "Candlelight": "Gyertyafény",
+  "Rainbow": "Szivárvány",
+  "Winter night": "Téli éjszaka",
+  "Browser effect": "Böngészős effekt",
+  "Static colour": "Állandó szín",
+  "Enter complete hexadecimal bytes (00–FF).": "Teljes hexadecimális bájtokat adj meg (00–FF).",
+  "Limit raw writes to 20 bytes.": "A nyers írás legfeljebb 20 bájt lehet.",
+  "Notifications unavailable · ": "Értesítések nem elérhetők · ",
+  "ERROR · ": "HIBA · ",
+  "CONNECT ERROR · ": "CSATLAKOZÁSI HIBA · ",
+  "INPUT ERROR · ": "BEVITELI HIBA · ",
+  "READ ERROR · ": "OLVASÁSI HIBA · ",
+  "READ · ": "OLVASÁS · ",
+  "USER CONFIRMED reaction · ": "FELHASZNÁLÓ ÁLTAL IGAZOLT reakció · "
+};
+function translate(lang, key){ return lang==="hu" ? (hu[key] ?? key) : key; }
+
+const $=id=>document.getElementById(id);
+let language='en';
+try{language=localStorage.getItem('glow-language')==='hu'?'hu':'en'}catch{}
+const t=key=>translate(language,key);
+let lastMessage='';
+function applyLanguage(){
+  document.documentElement.lang=language;
+  document.title='Glow — '+t('Bluetooth lights');
+  for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t(node.dataset.i18n);
+  $('langEn').setAttribute('aria-pressed',String(language==='en'));
+  $('langHu').setAttribute('aria-pressed',String(language==='hu'));
+  $('wheel').setAttribute('aria-label',t('RGB colour wheel; use the colour picker below for keyboard access'));
+  for(const node of document.querySelectorAll('.swatch'))node.setAttribute('aria-label',t('Set colour ')+node.dataset.color);
+  $('message').textContent=t(lastMessage);
+  if(!logs.length)$('log').textContent=t('Ready.');
+  render();
+}
+function setLanguage(lang){language=lang;try{localStorage.setItem('glow-language',lang)}catch{}applyLanguage()}
+$('langEn').onclick=()=>setLanguage('en');$('langHu').onclick=()=>setLanguage('hu');
+let mode='offline',busy=false,device=null,characteristic=null,generation=0,queue=Promise.resolve(),on=false,color='#FFB65A',level=80,scene='',timer=null,effectVersion=0,sliderTimer=null,lastWrite=null,logs=[];
+const log=(s)=>{logs.push(new Date().toLocaleTimeString()+'  '+s);logs=logs.slice(-250);$('log').textContent=logs.join('\n');$('log').scrollTop=$('log').scrollHeight};
+const message=s=>{lastMessage=s;$('message').textContent=t(s)};
+const ready=()=>mode==='live'||mode==='sim';
+const supported=()=>window.isSecureContext && !!navigator.bluetooth && ((document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('bluetooth')!==false);
+function check(){let policy=(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('bluetooth');$('diagnostic').textContent=t('Secure context: ')+(isSecureContext?t('yes'):t('no'))+' · Web Bluetooth: '+(navigator.bluetooth?t('available'):t('unavailable'))+t(' · Permissions policy: ')+(policy===undefined?t('not exposed'):policy?t('allowed'):t('blocked'))+' · '+(window.top===window.self?t('top-level page'):t('embedded page'))+t('. Service ')+SERVICE+t('; characteristic ')+CHAR+'.';$('compat').textContent=supported()?'':t('Bluetooth unavailable here. Open this site directly in Android Chrome (not an in-app preview). Simulator is still available.')}
+function render(){check();$('modeBadge').textContent=mode==='sim'?t('Simulator'):mode==='live'?t('Connected'):busy?t('Connecting…'):t('Not connected');$('modeBadge').className='badge '+mode;$('deviceName').textContent=device?.name||'LEDBLE-01-0565';$('connectionText').textContent=mode==='live'?t('Bluetooth connected · no device readback'):mode==='sim'?t('Preview only — no physical lights'):t('Connect to your Christmas lights');$('connect').textContent=mode==='live'?t('Disconnect'):busy?t('Connecting…'):t('Connect Bluetooth');$('connect').disabled=busy||(!supported()&&mode!=='live');$('simulate').textContent=mode==='sim'?t('Exit simulator'):t('Try simulator');$('simulate').disabled=busy||mode==='live';for(const id of ['power','color','brightness','send'])$(id).disabled=!ready();$('read').disabled=mode!=='live'||!characteristic?.properties?.read;$('confirm').disabled=mode!=='live'||!lastWrite;$('stop').disabled=!scene||!timer;$('power').setAttribute('aria-pressed',String(on));$('power').querySelector('span').textContent=on?t('Turn off'):t('Turn on');$('color').value=color.toLowerCase();$('brightness').value=level;$('brightnessValue').textContent=level+'%';$('coreHex').textContent=color;$('coreText').textContent=on?t('Requested on'):t('Requested colour');$('core').style.background=color;$('core').style.color=rgbFromHex(color).reduce((a,b)=>a+b,0)>345?'#141812':'#fff';$('core').style.opacity=on?Math.max(.35,level/100):.65;$('stateNotice').textContent=mode==='sim'?t('Simulator: no commands are sent to the physical lights.'):mode==='live'?t('Requested settings only. Brightness and colour variants need physical validation.'):t('Connect or choose the simulator to enable controls. Values are requested settings, not device readback.');$('wheel').parentElement.classList.toggle('enabled',ready());let [h,s]=toHSV(rgbFromHex(color));let angle=h*Math.PI/180,rad=.24+.245*s;$('wheelMarker').style.left=(50+100*rad*Math.cos(angle))+'%';$('wheelMarker').style.top=(50+100*rad*Math.sin(angle))+'%';$('wheelMarker').style.background=color;document.querySelectorAll('.scene').forEach(e=>{e.disabled=!ready();e.setAttribute('aria-pressed',String(scene===e.dataset.scene))});document.querySelectorAll('.swatch').forEach(e=>{e.disabled=!ready();e.classList.toggle('active',e.dataset.color===color)})}
+function stopEffect(clear=true){effectVersion++;clearTimeout(timer);timer=null;if(clear)scene='';}
+function reset(){generation++;queue=Promise.resolve();stopEffect();clearTimeout(sliderTimer);lastWrite=null;on=false;characteristic=null;device=null;mode='offline';render()}
+function send(bytes,label=t('Raw write'),effectToken=null){const g=generation,m=mode,c=characteristic;if(!ready())return Promise.resolve(false);const job=queue.then(async()=>{if(g!==generation||m!==mode||(effectToken!==null&&effectToken!==effectVersion))return false;if(m==='sim'){log('SIM · '+label+' · '+hex(bytes));return true;}try{await c.writeValueWithoutResponse(bytes);if(g!==generation)return false;lastWrite={label,bytes:hex(bytes)};log('TX · '+label+' · '+hex(bytes)+t(' (not acknowledged)'));$('confirm').disabled=false;return true}catch(e){if(g===generation){log(t('ERROR · ')+e.message);message(t('Write failed: ')+e.message)}return false}finally{await new Promise(r=>setTimeout(r,80))}});queue=job.catch(()=>false);return job}
+$('connect').onclick=async()=>{if(mode==='live'){let d=device;reset();d.gatt.disconnect();message('Disconnected.');return}if(!supported()){message('Open directly in Android Chrome.');return}if(mode==='sim')reset();busy=true;message('');render();let d;try{d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'LEDBLE'},{services:[SERVICE]}],optionalServices:[SERVICE]});let server=await d.gatt.connect();let service=await server.getPrimaryService(SERVICE);let c=await service.getCharacteristic(CHAR);if(!c.properties.writeWithoutResponse)throw Error('FFE1 does not support write without response.');device=d;characteristic=c;generation++;mode='live';d.addEventListener('gattserverdisconnected',()=>{if(device===d){reset();log('Disconnected');message('Lights disconnected. Tap Connect to reconnect.')}});log('Connected · '+(d.name||t('BLE device')));if(c.properties.notify){c.addEventListener('characteristicvaluechanged',e=>{if(characteristic===c){let v=e.target.value;log('RX · '+hex(new Uint8Array(v.buffer,v.byteOffset,v.byteLength)))}});c.startNotifications().catch(e=>log(t('Notifications unavailable · ')+e.message))}message('Connected. Try power on/off or a colour.')}catch(e){if(d?.gatt?.connected)d.gatt.disconnect();reset();message(e.name==='NotFoundError'?'No device selected. Check the lights are powered and nRF Connect is disconnected.':e.message||String(e));log(t('CONNECT ERROR · ')+e.message)}finally{busy=false;render()}};
+$('simulate').onclick=()=>{if(mode==='sim'){reset();message('Simulator stopped.')}else{reset();mode='sim';message('Simulator active. No hardware commands will be sent.');log(t('Simulator started'));render()}};
+async function setPower(value){stopEffect();on=value;render();if(!await send(power(value),value?t('Power on'):t('Power off'))){message('Power write failed or was cancelled. Check connection.')}}
+$('power').onclick=()=>setPower(!on);
+function setColor(c,{manual=true,token=null}={}){if(!ready())return Promise.resolve(false);if(manual)stopEffect();color=c.toUpperCase();render();return send(rgb(...rgbFromHex(color)),'RGB '+color,token)}
+$('color').onchange=e=>setColor(e.target.value);
+$('brightness').oninput=e=>{level=Number(e.target.value);$('brightnessValue').textContent=level+'%';clearTimeout(sliderTimer);sliderTimer=setTimeout(()=>{if(ready())send(brightness(level),t('Brightness ')+level+'%');render()},150)};
+const wheel=$('wheel'),ctx=wheel.getContext('2d');const image=ctx.createImageData(600,600);
+for(let y=0;y<600;y++)for(let x=0;x<600;x++){let dx=x-300,dy=y-300,r=Math.hypot(dx,dy)/300;if(r<.48||r>.98)continue;let h=(Math.atan2(dy,dx)*180/Math.PI+360)%360;let c=hsv(h,(r-.48)/.5);let i=(y*600+x)*4;image.data.set([...c,255],i)}ctx.putImageData(image,0,0);
+function choose(e){if(!ready())return;const b=wheel.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5,r=Math.hypot(x,y);if(r<.2||r>.55)return;let h=(Math.atan2(y,x)*180/Math.PI+360)%360;return colorHex(...hsv(h,Math.min(1,Math.max(0,(r-.24)/.245))))}
+let drag=false,pending=null;wheel.onpointerdown=e=>{let c=choose(e);if(!c)return;stopEffect();drag=true;pending=c;wheel.setPointerCapture(e.pointerId);color=c;render()};wheel.onpointermove=e=>{if(!drag)return;let c=choose(e);if(c){pending=c;color=c;render()}};wheel.onpointerup=()=>{if(drag&&pending)setColor(pending);drag=false;pending=null};wheel.onpointercancel=()=>{drag=false;pending=null};
+for(const c of ['#FF3232','#18D85C','#3478FF','#FFB65A','#FFFFFF']){let b=document.createElement('button');b.className='swatch';b.style.background=c;b.dataset.color=c;b.title=c;b.setAttribute('aria-label',t('Set colour ')+c);b.onclick=()=>setColor(c);$('swatches').append(b)}
+const scenes=[{name:'Christmas',colors:['#FF241F','#00C649'],animated:true},{name:'Warm glow',colors:['#FFB65A'],animated:false},{name:'Northern lights',colors:['#00E5A8','#326CFF','#A535D9'],animated:true},{name:'Candlelight',colors:['#FF7020','#FFC46B','#FF941F'],animated:true},{name:'Rainbow',colors:['#FF0000','#FFB000','#00FF40','#00D8FF','#294BFF','#C440FF'],animated:true},{name:'Winter night',colors:['#508BFF'],animated:false}];
+for(const s of scenes){let b=document.createElement('button');b.className='scene';b.dataset.scene=s.name;let preview=document.createElement('div');preview.className='scenePreview';preview.style.background=s.colors.length===1?s.colors[0]:'linear-gradient(90deg,'+s.colors.join(',')+')';let title=document.createElement('div');let sceneName=document.createElement("span");sceneName.dataset.i18n=s.name;sceneName.textContent=t(s.name);title.append(sceneName);let small=document.createElement('small');small.dataset.i18n=s.animated?'Browser effect':'Static colour';small.textContent=t(small.dataset.i18n);title.append(small);b.append(preview,title);b.onclick=async()=>{if(!ready())return;stopEffect();scene=s.name;let token=effectVersion;on=true;render();if(!await send(power(true),t('Scene power on'),token)||token!==effectVersion)return;let step=0;async function tick(){if(!ready()||token!==effectVersion)return;const ok=await setColor(s.colors[step++%s.colors.length],{manual:false,token});if(s.animated&&ok&&token===effectVersion){timer=setTimeout(tick,Number($('speed').value));render()}else{timer=null;render()}};tick()};$('scenes').append(b)}
+$('stop').onclick=()=>{stopEffect();render();message('Effect stopped; last colour remains.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stopEffect();render();log(t('Effect stopped when page hidden'))}});
+const debug=[['Off',power(false)],['On',power(true)],['Red',rgb(255,0,0)],['Green',rgb(0,255,0)],['Blue',rgb(0,0,255)],['50% brightness',brightness(50)]];
+for(let [n,b] of debug){let button=document.createElement('button');button.className='secondary small';button.dataset.i18n=n;button.textContent=t(n);button.onclick=()=>$('hex').value=hex(b);$('debugPresets').append(button)}
+$('send').onclick=async()=>{try{const bytes=parseHex($('hex').value);stopEffect();render();await send(bytes)}catch(e){message(e.message);log(t('INPUT ERROR · ')+t(e.message))}};
+$('read').onclick=async()=>{try{const v=await characteristic.readValue();log(t('READ · ')+hex(new Uint8Array(v.buffer,v.byteOffset,v.byteLength)))}catch(e){log(t('READ ERROR · ')+e.message)}};
+$('confirm').onclick=()=>{if(lastWrite&&mode==='live')log(t('USER CONFIRMED reaction · ')+lastWrite.label+' · '+lastWrite.bytes)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(logs.join('\n'));$('copy').textContent=t('Copied');setTimeout(()=>$('copy').textContent=t('Copy'),1200)}catch(e){message('Copy failed. Use Export log.')}};
+$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([logs.join('\n')],{type:'text/plain'}));let a=document.createElement('a');a.href=u;a.download='glow-bluetooth-log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('clear').onclick=()=>{logs=[];$('log').textContent=t('Ready.')};applyLanguage();
+
+</script></body></html>
